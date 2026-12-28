@@ -1,6 +1,6 @@
 # AltKeeper for Home Assistant
 
-Run AltKeeper 0.6.1 on Home Assistant OS with ARM64. Open its dashboard through Home Assistant Ingress to manage signing and provisioning profiles for an iPhone on Wi-Fi. The image verifies and uses the official upstream ARM64 executable. [AltKeeper v0.6.1](https://github.com/BartolomeoRusso9/altkeeper/releases/tag/v0.6.1)
+Run AltKeeper 0.6.1 on Home Assistant OS with ARM64. Open its dashboard through Home Assistant Ingress to manage signing and provisioning profiles. Use Wi-Fi remote pairing on iOS 17 or later. For older devices such as an iPad on iPadOS 15, try the [direct USB connection](altkeeper/DOCS.md#older-iphone-and-ipad-models-over-usb). The image verifies and uses the official upstream ARM64 executable. [AltKeeper v0.6.1](https://github.com/BartolomeoRusso9/altkeeper/releases/tag/v0.6.1)
 
 See [setup and pairing](altkeeper/DOCS.md) for the first renewal.
 

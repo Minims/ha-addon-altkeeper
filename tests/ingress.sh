@@ -51,6 +51,16 @@ docker exec "$app" sh -ec 'echo "{\"usb_pairing\":true}" > /data/options.json'
 docker rm -f "$app" >/dev/null
 start
 docker exec "$app" test -S /run/usbmuxd
+docker exec -i "$app" sh -e <<'CHECK'
+for proc in /proc/[0-9]*/comm; do
+    if IFS= read -r name < "$proc" 2>/dev/null && [ "$name" = usbmuxd ]; then
+        # HAOS does not grant the usbmux user write access to root-owned USB nodes.
+        awk '/^Uid:/ {found=1; if ($3!=0) exit 1} END{if (!found) exit 1}' "${proc%/comm}/status"
+        exit 0
+    fi
+done
+exit 1
+CHECK
 ingress <<'CHECK'
 curl -fsS http://172.30.32.3:19872/api/devices | jq -e 'any(.devices[]; .name == "Test profile")'
 CHECK

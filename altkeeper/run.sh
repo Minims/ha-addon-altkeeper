@@ -7,8 +7,9 @@ if [[ -f /data/options.json ]]; then
     usb=$(jq -r '.usb_pairing == true' /data/options.json)
 fi
 if [[ "$usb" == true ]]; then
-    install -d -m 0700 -o usbmux /data/lockdown
-    usbmuxd --foreground --user usbmux &
+    install -d -m 0700 -o root -g root /data/lockdown
+    # HAOS passes root-owned USB nodes through without applying Debian's udev rules.
+    usbmuxd --foreground &
 else
     export ALTKEEPER_NO_USB=1
 fi

@@ -1,0 +1,9 @@
+# AltKeeper for Home Assistant
+
+Run AltKeeper 0.6.1 on Home Assistant OS with ARM64. Open its dashboard through Home Assistant Ingress to manage signing and provisioning profiles for an iPhone on Wi-Fi. The image verifies and uses the official upstream ARM64 executable. [AltKeeper v0.6.1](https://github.com/BartolomeoRusso9/altkeeper/releases/tag/v0.6.1)
+
+See [setup and pairing](altkeeper/DOCS.md) for the first renewal.
+
+## Local installation
+
+Copy the `altkeeper` folder into your Home Assistant `local_apps` share. Remove the `image` entry from the copied `config.yaml` so Supervisor builds from the Dockerfile. Reload the app store, install AltKeeper from **Local apps**, then open its web interface. [Home Assistant app testing guide](https://contributors.home-assistant.io/apps/guides/testing/)

@@ -1,0 +1,9 @@
+# Set up AltKeeper
+
+1. Open AltKeeper from **Settings → Apps → AltKeeper → Open web UI**.
+2. Connect an unlocked iPhone running iOS 17 or later to the Pi by USB and confirm trust on the iPhone. Use the AltKeeper Configuration tab to turn on `usb_pairing`, then save and restart AltKeeper. Choose **Pair device over USB** in AltKeeper. After pairing, you can turn `usb_pairing` off again and continue over Wi-Fi. [Upstream pairing guide](https://github.com/BartolomeoRusso9/altkeeper/blob/v0.6.1/docs/en/quick-start.md)
+3. For an existing app, sign in with the Apple account from the team that originally signed it. With the phone on Wi-Fi, check the installed profiles and choose one app to renew. Confirm that its profile gets a later expiry before enabling automatic renewal. [Upstream renewal guide](https://github.com/BartolomeoRusso9/altkeeper/blob/v0.6.1/docs/en/accounts-and-renewals.md)
+
+The dashboard is available through the Home Assistant administrator panel. AltKeeper uses the host network for local iPhone discovery and receives USB access for optional manual pairing. The package starts the dashboard with automatic USB pairing disabled. Self-contained renewals use the account credentials saved in AltKeeper. The upstream app stores saved passwords in clear text inside its private data directory. Treat app data and backups as sensitive. [Upstream security guide](https://github.com/BartolomeoRusso9/altkeeper/blob/v0.6.1/docs/en/troubleshooting-and-security.md)
+
+Keep the certificate replacement option unchecked when installing an IPA if other apps use the same certificate. Replacing the certificate can interrupt those apps. Renewing a provisioning profile for an existing app uses the profile workflow. [Upstream settings](https://github.com/BartolomeoRusso9/altkeeper/blob/v0.6.1/docs/en/web-and-jit.md)

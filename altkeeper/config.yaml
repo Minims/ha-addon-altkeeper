@@ -1,0 +1,27 @@
+---
+name: AltKeeper
+version: "0.6.1"
+slug: altkeeper
+description: Renew iOS provisioning profiles and manage signed apps over Wi-Fi.
+url: https://github.com/Minims/ha-addon-altkeeper
+arch:
+  - aarch64
+image: ghcr.io/minims/ha-addon-altkeeper
+stage: experimental
+startup: application
+boot: manual
+timeout: 30
+host_network: true
+usb: true
+udev: true
+ingress: true
+ingress_port: 19872
+ingress_stream: true
+panel_icon: mdi:cellphone-check
+panel_admin: true
+watchdog: "http://[HOST]:19872/api/devices"
+backup: cold
+options:
+  usb_pairing: false
+schema:
+  usb_pairing: bool

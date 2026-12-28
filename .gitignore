@@ -1,0 +1,7 @@
+.serena/
+*.ipa
+*.p12
+*.plist
+.env
+account.json
+state/
